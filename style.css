@@ -606,4 +606,23 @@ footer {
     text-decoration: none;
     color: #2563eb;
     font-size: 14px;
+
+
+}
+
+/* view History */
+.view-btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background: #28a745;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.view-btn:hover {
+    background: #218838;
 }

@@ -22,7 +22,7 @@ if(isset($_POST['add_income'])){
 
 /*
    Income Summary From DB
- */
+*/
 
 // Total Income
 $totalIncomeQuery = mysqli_query($conn,
@@ -43,11 +43,12 @@ $avgData = mysqli_fetch_assoc($avgQuery);
 $avgIncome = round($avgData['avg_income'] ?? 0);
 
 // Monthly Goal
-$monthlyGoal = 10000; // set your goal
+$monthlyGoal = 10000;
 $goalPercent = 0;
 
 if($monthlyGoal > 0){
     $goalPercent = ($totalIncome / $monthlyGoal) * 100;
+
     if($goalPercent > 100){
         $goalPercent = 100;
     }
@@ -151,20 +152,25 @@ if($monthlyGoal > 0){
         </tr>
 
         <?php
+        // Show only latest 5 records
         $result = mysqli_query($conn,
-        "SELECT * FROM income ORDER BY id DESC");
+        "SELECT * FROM income ORDER BY id DESC LIMIT 5");
 
         while($row = mysqli_fetch_assoc($result)){
         ?>
         <tr>
             <td><?php echo $row['date']; ?></td>
             <td><?php echo $row['source']; ?></td>
-            <td>₹<?php echo $row['amount']; ?></td>
+            <td>₹<?php echo number_format($row['amount'],2); ?></td>
             <td><?php echo $row['description']; ?></td>
         </tr>
         <?php } ?>
 
     </table>
+
+    <div style="text-align:center; margin-top:20px;">
+        <a href="income_history.php" class="view-btn">View Full History</a>
+    </div>
 </section>
 
 <footer>

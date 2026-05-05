@@ -20,10 +20,7 @@ if(isset($_POST['add_expense'])){
     VALUES('$category','$amount','$date','$desc')");
 }
 
-
-/* 
-   Expense Summary From DB   */
-
+/* Expense Summary From DB */
 
 // Total Expense
 $totalExpenseQuery = mysqli_query($conn,
@@ -31,17 +28,14 @@ $totalExpenseQuery = mysqli_query($conn,
 $totalExpenseData = mysqli_fetch_assoc($totalExpenseQuery);
 $totalExpense = $totalExpenseData['total'] ?? 0;
 
-
 // Total Transactions
 $transactionQuery = mysqli_query($conn,
 "SELECT COUNT(*) AS total_transactions FROM expense");
 $transactionData = mysqli_fetch_assoc($transactionQuery);
 $totalTransactions = $transactionData['total_transactions'] ?? 0;
 
-
-// Budget (set your monthly budget)
+// Monthly Budget
 $monthlyBudget = 5000;
-
 
 // Remaining Budget
 $remainingBudget = $monthlyBudget - $totalExpense;
@@ -125,20 +119,25 @@ if($remainingBudget < 0){
         </tr>
 
         <?php
+        // Show only latest 5 records
         $result = mysqli_query($conn,
-        "SELECT * FROM expense ORDER BY id DESC");
+        "SELECT * FROM expense ORDER BY id DESC LIMIT 5");
 
         while($row = mysqli_fetch_assoc($result)){
         ?>
         <tr>
             <td><?php echo $row['date']; ?></td>
             <td><?php echo $row['category']; ?></td>
-            <td>₹<?php echo $row['amount']; ?></td>
+            <td>₹<?php echo number_format($row['amount'],2); ?></td>
             <td><?php echo $row['description']; ?></td>
         </tr>
         <?php } ?>
 
     </table>
+
+    <div style="text-align:center; margin-top:20px;">
+        <a href="expense_history.php" class="view-btn">View Full History</a>
+    </div>
 </section>
 
 <footer>
